@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0E78ADDEE20A70BB2EA02F0D /* ListingEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B4E83D9B686FAF46DB1D1F /* ListingEditingTests.swift */; };
 		12404F2B9B335815FAF98589 /* PlaceholderTitleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95E234654FD5510BBDB1EEF7 /* PlaceholderTitleTests.swift */; };
+		153B3436F39411A7ED37D8E2 /* ImageResizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4991B2536930FA58DBEACE0 /* ImageResizeTests.swift */; };
 		187CCD9E74756270D24DA9D8 /* EasyListingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD43A863659FA4C8E14D24EA /* EasyListingApp.swift */; };
 		1944ECFD8C78648345815EBE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F520AD7337592BEA88A3FA0D /* SettingsView.swift */; };
 		1D2ACE4C3626D7E1608BDA38 /* ReviewPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3C71CDF92D36F365C5FDB0 /* ReviewPrompt.swift */; };
@@ -80,6 +81,7 @@
 		EC3C71CDF92D36F365C5FDB0 /* ReviewPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPrompt.swift; sourceTree = "<group>"; };
 		F06E29E19C112DF412317CA9 /* ReviewPromptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPromptTests.swift; sourceTree = "<group>"; };
 		F1BE6627D3973C84FD16A37F /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
+		F4991B2536930FA58DBEACE0 /* ImageResizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageResizeTests.swift; sourceTree = "<group>"; };
 		F520AD7337592BEA88A3FA0D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		FA57719E6ACBDDC7EC23CDFD /* NewItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewItemView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -110,6 +112,7 @@
 		4E05770AB44BB68F05BB9800 /* EasyListingTests */ = {
 			isa = PBXGroup;
 			children = (
+				F4991B2536930FA58DBEACE0 /* ImageResizeTests.swift */,
 				71B4E83D9B686FAF46DB1D1F /* ListingEditingTests.swift */,
 				95E234654FD5510BBDB1EEF7 /* PlaceholderTitleTests.swift */,
 				B069B1EC7F16752DA818CD99 /* PlatformTests.swift */,
@@ -319,6 +322,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				153B3436F39411A7ED37D8E2 /* ImageResizeTests.swift in Sources */,
 				0E78ADDEE20A70BB2EA02F0D /* ListingEditingTests.swift in Sources */,
 				12404F2B9B335815FAF98589 /* PlaceholderTitleTests.swift in Sources */,
 				3093FE017ED3979E61DCF136 /* PlatformTests.swift in Sources */,

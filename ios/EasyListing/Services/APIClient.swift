@@ -85,16 +85,21 @@ struct APIClient {
         var quality = quality
 
         for _ in 0..<4 {
-            let encoded = photos.compactMap {
-                $0.resized(maxDimension: dimension).jpegData(compressionQuality: quality)?.base64EncodedString()
-            }
+            let encoded = photos.compactMap { encode($0, dimension: dimension, quality: quality) }
             if encoded.reduce(0, { $0 + $1.count }) <= budget { return encoded }
             dimension *= 0.75
             quality = max(0.4, quality - 0.1)
         }
 
-        return photos.prefix(4).compactMap {
-            $0.resized(maxDimension: dimension).jpegData(compressionQuality: quality)?.base64EncodedString()
+        return photos.prefix(4).compactMap { encode($0, dimension: dimension, quality: quality) }
+    }
+
+    /// One photo at a time inside its own pool. The resized bitmap is
+    /// autoreleased, and a detached task has no run loop to drain it, so without
+    /// this every photo's full-size buffer stays alive until the whole pass ends.
+    private static func encode(_ photo: UIImage, dimension: CGFloat, quality: CGFloat) -> String? {
+        autoreleasepool {
+            photo.resized(maxDimension: dimension).jpegData(compressionQuality: quality)?.base64EncodedString()
         }
     }
 
@@ -370,7 +375,13 @@ extension UIImage {
         guard largest > maxDimension else { return self }
         let scale = maxDimension / largest
         let newSize = CGSize(width: size.width * scale, height: size.height * scale)
-        let renderer = UIGraphicsImageRenderer(size: newSize)
+        // Scale 1, or `maxDimension` means points: the default format renders at
+        // the screen scale, so "1400" came out 4200px on a 3x iPhone — 9x the
+        // pixels, enough memory across a few photos for iOS to kill the app
+        // mid-post (Dec 2026).
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: newSize, format: format)
         return renderer.image { _ in draw(in: CGRect(origin: .zero, size: newSize)) }
     }
 }
